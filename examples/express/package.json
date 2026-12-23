@@ -1,0 +1,16 @@
+{
+  "name": "codeshield-express-example",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Reference implementation of codeshield protections for Express.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "key": "node generate-owner-key.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2"
+  },
+  "license": "MIT"
+}
