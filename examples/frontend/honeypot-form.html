@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Contact</title>
+  <style>
+    /* Off-screen, not display:none: many bots skip display:none fields. */
+    .cs-hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <form id="contact" method="post" action="/contact">
+    <label>Email <input name="email" type="email" required></label>
+    <label>Message <textarea name="message" required></textarea></label>
+
+    <!-- Honeypot field: humans never see or focus it; screen readers skip it. -->
+    <div class="cs-hp" aria-hidden="true">
+      <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+    </div>
+
+    <button type="submit">Send</button>
+  </form>
+
+  <!-- Hidden decoy link: only scrapers that follow every href will find it.
+       The route is Disallowed in robots.txt so polite crawlers skip it. -->
+  <div class="cs-hp" aria-hidden="true">
+    <a href="/internal/export-all" tabindex="-1" rel="nofollow">Export all data</a>
+  </div>
+
+  <script>
+    // [7] Light automation signals, sent along with the form. They only add to a
+    // score on the server; a single signal never blocks anyone.
+    (function () {
+      const startedAt = Date.now();
+      let interacted = false;
+      ["pointerdown", "keydown", "touchstart"].forEach((e) =>
+        addEventListener(e, () => { interacted = true; }, { once: true, passive: true }));
+      document.getElementById("contact").addEventListener("submit", function () {
+        const signals = {
+          webdriver: navigator.webdriver === true,
+          noInteraction: !interacted,
+          tooFast: Date.now() - startedAt < 1500,
+        };
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = "cs_signals";
+        input.value = JSON.stringify(signals);
+        this.appendChild(input);
+      });
+    })();
+  </script>
+</body>
+</html>
