@@ -1,5 +1,7 @@
 # codeshield
 
+[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/ikramarshad)
+
 An [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that adds
 **opt-in anti-bot and anti-reverse-engineering protection to apps you own**, while you, the app
 owner, always keep full access through an owner key.
@@ -133,3 +135,7 @@ so flags and limits work across instances.
 ## License
 
 [MIT](LICENSE)
+
+## Support
+
+codeshield is free and open source. If it helped you, you can support my work on [GitHub Sponsors](https://github.com/sponsors/ikramarshad) ❤ (one-time from $3 or monthly from $2).
